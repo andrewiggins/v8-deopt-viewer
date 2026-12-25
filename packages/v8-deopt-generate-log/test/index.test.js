@@ -167,3 +167,10 @@ test("generateV8Log(html-external/index.html, traceMaps: true)", async (t) => {
 		t.equal(matcher.test(logContent), true, "Content does match " + matcher);
 	});
 });
+
+test("generateV8Log(node script with large stdout)", async (t) => {
+	const srcFilePath = pkgPath("test", "fixtures", "large-stdout.js");
+	const logContent = await runGenerateV8Log(srcFilePath);
+
+	verifySrcFiles(t, logContent, [srcFilePath]);
+});
