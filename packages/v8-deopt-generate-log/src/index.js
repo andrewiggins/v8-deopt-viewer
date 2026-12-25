@@ -156,7 +156,9 @@ async function generateForNodeJS(srcPath, options) {
 		srcPath,
 	];
 
-	await execFileAsync(process.execPath, args, {});
+	// The default 1 MiB `maxBuffer` is too small when the script writes a lot
+	// to stdout/stderr (for example a webpack build). Allow up to 64 MiB.
+	await execFileAsync(process.execPath, args, { maxBuffer: 64 * 1024 * 1024 });
 
 	return logFilePath;
 }
